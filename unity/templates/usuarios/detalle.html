@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ usuario.nombre_completo }} - Detalle{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>{{ usuario.nombre_completo }}</h1>
+            <div>
+                <a href="{% url 'appi:editar_usuario' usuario.numero_documento %}" class="btn btn-warning">
+                    <i class="fas fa-edit"></i> Editar
+                </a>
+                <a href="{% url 'appi:lista_usuarios' %}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left"></i> Volver
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-user"></i> Información Personal</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <th width="40%">Documento:</th>
+                        <td>{{ usuario.get_tipo_documento_display }} {{ usuario.numero_documento }}</td>
+                    </tr>
+                    <tr>
+                        <th>Nombres:</th>
+                        <td>{{ usuario.nombres }}</td>
+                    </tr>
+                    <tr>
+                        <th>Apellidos:</th>
+                        <td>{{ usuario.apellidos }}</td>
+                    </tr>
+                    <tr>
+                        <th>Email:</th>
+                        <td>{{ usuario.email }}</td>
+                    </tr>
+                    <tr>
+                        <th>Teléfono:</th>
+                        <td>{{ usuario.telefono|default:"-" }}</td>
+                    </tr>
+                    <tr>
+                        <th>Estado:</th>
+                        <td>
+                            <span class="badge bg-{% if usuario.estado == 'activo' %}success{% else %}secondary{% endif %}">
+                                {{ usuario.get_estado_display }}
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Fecha de Registro:</th>
+                        <td>{{ usuario.fecha_registro|date:"d/m/Y H:i" }}</td>
+                    </tr>
+                    <tr>
+                        <th>Última Actualización:</th>
+                        <td>{{ usuario.fecha_actualizacion|date:"d/m/Y H:i" }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-chart-bar"></i> Estadísticas de Acceso</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-6">
+                        <div class="border-end">
+                            <h3 class="text-success">{{ accesos|length }}</h3>
+                            <small class="text-muted">Total Accesos</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <h3 class="text-info">0</h3>
+                        <small class="text-muted">Este Mes</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-cog"></i> Acciones</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{% url 'appi:crear_acceso' %}?usuario={{ usuario.numero_documento }}" class="btn btn-success">
+                        <i class="fas fa-plus"></i> Registrar Acceso
+                    </a>
+                    <a href="{% url 'appi:editar_usuario' usuario.numero_documento %}" class="btn btn-warning">
+                        <i class="fas fa-edit"></i> Editar Usuario
+                    </a>
+                    <a href="{% url 'appi:eliminar_usuario' usuario.numero_documento %}" class="btn btn-danger">
+                        <i class="fas fa-trash"></i> Eliminar Usuario
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Historial de accesos -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-history"></i> Últimos Accesos</h5>
+            </div>
+            <div class="card-body">
+                {% if accesos %}
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Fecha y Hora</th>
+                                <th>Tipo</th>
+                                <th>Observaciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for acceso in accesos %}
+                            <tr>
+                                <td>{{ acceso.fecha_hora|date:"d/m/Y H:i:s" }}</td>
+                                <td>
+                                    <span class="badge bg-{% if acceso.tipo_acceso == 'entrada' %}success{% else %}danger{% endif %}">
+                                        {{ acceso.get_tipo_acceso_display }}
+                                    </span>
+                                </td>
+                                <td>{{ acceso.observaciones|default:"-" }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="fas fa-history fa-3x text-muted mb-3"></i>
+                    <h5 class="text-muted">Sin registros de acceso</h5>
+                    <p class="text-muted">Este usuario aún no tiene registros de acceso.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

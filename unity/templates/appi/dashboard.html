@@ -1,0 +1,217 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Dashboard - Sistema de Control de Acceso{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex align-items-center mb-4">
+            <img src="{% static 'imagen/logo.png' %}" alt="Logo Unity" class="me-3" style="width: 50px; height: 50px; border-radius: 10px;">
+            <div>
+                <h1 class="mb-0">Dashboard</h1>
+                <p class="text-muted mb-0">Sistema de Control de Acceso UnityAccess</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tarjetas de estadísticas -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="stats-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h4 class="mb-1">{{ total_usuarios }}</h4>
+                    <p class="mb-0">Total Usuarios</p>
+                </div>
+                <div class="stats-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="stats-card" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%);">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h4 class="mb-1">{{ usuarios_activos }}</h4>
+                    <p class="mb-0">Usuarios Activos</p>
+                </div>
+                <div class="stats-icon">
+                    <i class="fas fa-user-check"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="stats-card" style="background: linear-gradient(135deg, #17a2b8 0%, #6f42c1 100%);">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h4 class="mb-1">{{ total_accesos_hoy }}</h4>
+                    <p class="mb-0">Accesos Hoy</p>
+                </div>
+                <div class="stats-icon">
+                    <i class="fas fa-door-open"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="stats-card" style="background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h4 class="mb-1">{{ accesos_mes }}</h4>
+                    <p class="mb-0">Accesos del Mes</p>
+                </div>
+                <div class="stats-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Acciones rápidas -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0 text-white"><i class="fas fa-bolt me-2"></i>Acciones Rápidas</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <a href="{% url 'appi:crear_usuario' %}" class="btn btn-primary w-100 py-3">
+                            <i class="fas fa-user-plus fa-2x d-block mb-2"></i>
+                            Crear Usuario
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{% url 'appi:lista_usuarios' %}" class="btn btn-outline-primary w-100 py-3">
+                            <i class="fas fa-users fa-2x d-block mb-2"></i>
+                            Ver Usuarios
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{% url 'appi:lista_accesos' %}" class="btn btn-outline-success w-100 py-3">
+                            <i class="fas fa-door-open fa-2x d-block mb-2"></i>
+                            Registrar Acceso
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{% url 'appi:lista_accesos' %}" class="btn btn-outline-info w-100 py-3">
+                            <i class="fas fa-list fa-2x d-block mb-2"></i>
+                            Ver Accesos
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Últimos accesos -->
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0 text-white"><i class="fas fa-clock me-2"></i>Últimos Accesos</h5>
+            </div>
+            <div class="card-body">
+                {% if ultimos_accesos %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Usuario</th>
+                                    <th>Fecha/Hora</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for acceso in ultimos_accesos %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ acceso.usuario.nombre_completo }}</strong><br>
+                                        <small class="text-muted">{{ acceso.usuario.numero_documento }}</small>
+                                    </td>
+                                    <td>{{ acceso.fecha_hora|date:"d/m/Y H:i" }}</td>
+                                    <td>
+                                        {% if acceso.exitoso %}
+                                            <span class="badge bg-success">Exitoso</span>
+                                        {% else %}
+                                            <span class="badge bg-danger">Fallido</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="text-center">
+                        <a href="{% url 'appi:lista_accesos' %}" class="btn btn-outline-primary">
+                            Ver todos los accesos <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-door-closed fa-3x text-muted mb-3"></i>
+                        <h6 class="text-muted">No hay registros de acceso</h6>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0 text-white"><i class="fas fa-user-friends me-2"></i>Usuarios Recientes</h5>
+            </div>
+            <div class="card-body">
+                {% if usuarios_recientes %}
+                    {% for usuario in usuarios_recientes %}
+                    <div class="d-flex align-items-center mb-3 p-2 border rounded">
+                        <div class="me-3">
+                            <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                <i class="fas fa-user text-white"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h6 class="mb-0">{{ usuario.nombre_completo }}</h6>
+                            <small class="text-muted">{{ usuario.numero_documento }}</small>
+                        </div>
+                        <div>
+                            <a href="{% url 'appi:detalle_usuario' usuario.numero_documento %}" class="btn btn-sm btn-outline-primary">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    <div class="text-center">
+                        <a href="{% url 'appi:lista_usuarios' %}" class="btn btn-outline-primary btn-sm">
+                            Ver todos <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-user-plus fa-3x text-muted mb-3"></i>
+                        <h6 class="text-muted">No hay usuarios</h6>
+                        <a href="{% url 'appi:crear_usuario' %}" class="btn btn-primary btn-sm">
+                            Crear Usuario
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Registros de Acceso - Sistema de Control de Acceso{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex align-items-center mb-4">
+            <img src="{% static 'imagen/logo.png' %}" alt="Logo Unity" class="me-3" style="width: 50px; height: 50px; border-radius: 10px;">
+            <div>
+                <h1 class="mb-0">Registros de Acceso</h1>
+                <p class="text-muted mb-0">Sistema de Control de Acceso UnityAccess</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tabla de registros de acceso -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0 text-white"><i class="fas fa-list me-2"></i>Registros de Acceso</h5>
+            </div>
+            <div class="card-body">
+                {% if accesos %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Usuario</th>
+                                    <th>Fecha</th>
+                                    <th>Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for acceso in accesos %}
+                                <tr>
+                                    <td>{{ acceso.id }}</td>
+                                    <td>
+                                        <strong>{{ acceso.usuario.nombre_completo }}</strong><br>
+                                        <small class="text-muted">{{ acceso.usuario.numero_documento }}</small>
+                                    </td>
+                                    <td>{{ acceso.fecha_hora|date:"d/m/Y H:i" }}</td>
+                                    <td>
+                                        {% if acceso.exitoso %}
+                                            <span class="badge bg-success">{{ acceso.tipo_acceso|title }}</span>
+                                        {% else %}
+                                            <span class="badge bg-danger">Fallido</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-door-closed fa-3x text-muted mb-3"></i>
+                        <h6 class="text-muted">No hay registros de acceso</h6>
+                        <p class="text-muted">Los registros de acceso aparecerán aquí cuando se generen actividades en el sistema.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Acciones rápidas -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0 text-white"><i class="fas fa-bolt me-2"></i>Acciones Rápidas</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <a href="{% url 'appi:dashboard' %}" class="btn btn-primary w-100 py-3">
+                            <i class="fas fa-tachometer-alt fa-2x d-block mb-2"></i>
+                            Dashboard
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{% url 'appi:lista_usuarios' %}" class="btn btn-outline-primary w-100 py-3">
+                            <i class="fas fa-users fa-2x d-block mb-2"></i>
+                            Ver Usuarios
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{% url 'appi:crear_usuario' %}" class="btn btn-outline-success w-100 py-3">
+                            <i class="fas fa-user-plus fa-2x d-block mb-2"></i>
+                            Crear Usuario
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <button class="btn btn-outline-info w-100 py-3" onclick="window.location.reload()">
+                            <i class="fas fa-sync-alt fa-2x d-block mb-2"></i>
+                            Actualizar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
