@@ -1,0 +1,94 @@
+# INSTRUCCIONES PARA ACTIVAR UNITY ACCESS
+
+## REQUISITOS PREVIOS
+1. Tener Python instalado
+2. Tener un entorno virtual activado (.venv)
+3. Tener las dependencias instaladas (requirements.txt)
+
+## PASO 1: ACTIVAR SERVIDOR WEB
+
+### Opción A - Servidor Simple (Recomendado para desarrollo)
+1. Abrir terminal en la carpeta UnityAccess
+2. Ejecutar: python -m http.server 8000
+3. Abrir navegador en: http://localhost:8000/
+
+### Opción B - Servidor con Flask
+1. Instalar Flask: pip install Flask
+2. Crear servidor Flask personalizado si es necesario
+
+## PASO 2: ACTIVAR SERVIDOR DE EMAIL (Gmail)
+
+### Configuración de Gmail (SOLO UNA VEZ)
+1. Ir a tu cuenta de Google
+2. Activar verificación en 2 pasos:
+   - Google Account > Seguridad > Verificación en 2 pasos
+   - Seguir el proceso de configuración
+
+3. Generar contraseña de aplicación:
+   - Google Account > Seguridad > Contraseñas de aplicaciones
+   - Seleccionar "Correo" como aplicación
+   - Seleccionar "Otro" como dispositivo
+   - Escribir "Unity Access" como nombre
+   - Copiar la contraseña generada (16 caracteres)
+
+### Configuración del Código
+1. Abrir archivo: email_server.py
+2. Configurar variables:
+   - EMAIL_SENDER = 'tu_email@gmail.com'
+   - EMAIL_PASSWORD = 'contraseña_de_aplicacion_generada'
+
+### Activar Servidor de Email
+1. Abrir terminal en la carpeta UnityAccess
+2. Ejecutar: python email_server.py
+3. El servidor se iniciará en puerto 5000
+
+## PASO 3: VERIFICAR FUNCIONAMIENTO
+
+### Servidores Activos
+- Servidor Web: http://localhost:8000/
+- Servidor Email: http://127.0.0.1:5000 (API interna)
+
+### Probar el Sistema
+1. Abrir http://localhost:8000/ en navegador
+2. Completar formulario de contacto
+3. Enviar formulario
+4. Verificar que llegue email a la cuenta configurada
+
+## COMANDOS RÁPIDOS
+
+### Terminal 1 (Servidor Web)
+cd c:\Users\wilme\Desktop\unity1\UnityAccess
+python -m http.server 8000
+
+### Terminal 2 (Servidor Email)
+cd c:\Users\wilme\Desktop\unity1\UnityAccess
+python email_server.py
+
+## SOLUCIÓN DE PROBLEMAS
+
+### Error "Username and Password not accepted"
+- Verificar que la verificación en 2 pasos esté activada
+- Generar nueva contraseña de aplicación
+- Verificar que EMAIL_SENDER y EMAIL_PASSWORD estén correctos
+
+### Error de CORS
+- Verificar que Flask-CORS esté instalado
+- Verificar configuración CORS en email_server.py
+
+### Puerto ocupado
+- Cambiar puerto en los comandos (ej: 8001, 8002)
+- Verificar que no haya otros servidores ejecutándose
+
+## CONFIGURACIÓN ACTUAL
+- Email configurado: unityaccess56@gmail.com
+- Contraseña de aplicación: fzpi aofd zztb lixh
+- Puerto web: 8000
+- Puerto email: 5000
+
+## NOTAS IMPORTANTES
+- La contraseña de aplicación es diferente a tu contraseña de Gmail
+- Nunca compartas la contraseña de aplicación
+- Si pierdes la contraseña, genera una nueva
+- Los servidores deben estar ambos activos para funcionamiento completo
+
+¡Sistema Unity Access listo para capturar leads!

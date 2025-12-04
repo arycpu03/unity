@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Unity Access</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- ENCABEZADO -->
+  <header>
+    <div class="logo">
+      <img src="logo.png" alt="Logo de Unity Access" />
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#funcionalidades">Funcionalidades</a></li>
+        <li><a href="#control-qr">Control QR</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        
+      </ul>
+    </nav>
+    <div class="idioma">
+      <select>
+        <option value="es">🇨🇴 Español</option>
+        <option value="en">🇺🇸 English</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- HERO PRINCIPAL -->
+  <section class="hero">
+    <!-- Imagen de fondo ya está aplicada con CSS -->
+    <img src="fondo.jpg" alt="Fondo con lector QR" class="fondo-hero" />
+    <div class="contenido-hero">
+      <h1>Control inteligente de acceso con código QR</h1>
+      <p>Sistema web que permite gestionar entradas y salidas de visitantes, personal y vehículos de manera segura y sin contacto.</p>
+      <a href="#contacto" class="btn-hero">Saber más</a>
+    </div>
+  </section>
+
+  <!-- SECCIÓN NOSOTROS -->
+  <section id="nosotros" class="seccion nosotros">
+    <div class="contenedor">
+      <h2 class="titulo-seccion">Sobre Nosotros</h2>
+      <div class="contenido-nosotros">
+        <div class="texto-nosotros">
+          <p>En <strong>Unity Access</strong> somos especialistas en el desarrollo de sistemas de control de acceso inteligentes utilizando tecnología QR.</p>
+          <p>Nuestra misión es proporcionar soluciones de seguridad eficientes y fáciles de implementar para empresas, instituciones educativas, eventos y cualquier espacio que requiera un control de acceso moderno.</p>
+          <p>Con más de 5 años de experiencia en el sector, hemos implementado nuestras soluciones en más de 100 empresas a nivel nacional.</p>
+        </div>
+        <div class="valores">
+          <div class="valor">
+            <i class="fas fa-shield-alt"></i>
+            <h3>Seguridad</h3>
+            <p>Garantizamos la protección de datos y el control efectivo de accesos.</p>
+          </div>
+          <div class="valor">
+            <i class="fas fa-cogs"></i>
+            <h3>Innovación</h3>
+            <p>Implementamos las últimas tecnologías para ofrecer soluciones de vanguardia.</p>
+          </div>
+          <div class="valor">
+            <i class="fas fa-users"></i>
+            <h3>Confianza</h3>
+            <p>Construimos relaciones duraderas basadas en resultados y soporte continuo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN FUNCIONALIDADES -->
+  <section id="funcionalidades" class="seccion funcionalidades">
+    <div class="contenedor">
+      <h2 class="titulo-seccion">Funcionalidades</h2>
+      <div class="grid-funcionalidades">
+        <div class="funcionalidad">
+          <i class="fas fa-qrcode"></i>
+          <h3>Generación de códigos QR</h3>
+          <p>Crea códigos QR únicos para cada usuario, visitante o vehículo con información encriptada.</p>
+        </div>
+        <div class="funcionalidad">
+          <i class="fas fa-mobile-alt"></i>
+          <h3>Escaneo móvil</h3>
+          <p>Aplicación móvil para escanear y validar códigos QR desde cualquier dispositivo autorizado.</p>
+        </div>
+        <div class="funcionalidad">
+          <i class="fas fa-chart-line"></i>
+          <h3>Reportes en tiempo real</h3>
+          <p>Visualiza estadísticas de acceso, flujo de personas y registros históricos.</p>
+        </div>
+        <div class="funcionalidad">
+          <i class="fas fa-bell"></i>
+          <h3>Notificaciones</h3>
+          <p>Alertas automáticas para accesos no autorizados o situaciones irregulares.</p>
+        </div>
+        <div class="funcionalidad">
+          <i class="fas fa-user-lock"></i>
+          <h3>Gestión de permisos</h3>
+          <p>Configura diferentes niveles de acceso según roles y horarios específicos.</p>
+        </div>
+        <div class="funcionalidad">
+          <i class="fas fa-database"></i>
+          <h3>Almacenamiento seguro</h3>
+          <p>Toda la información se guarda en servidores seguros con respaldo automático.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN CONTROL QR -->
+  <section id="control-qr" class="seccion control-qr">
+    <div class="contenedor">
+      <h2 class="titulo-seccion">Control QR</h2>
+      <div class="contenido-control-qr">
+        <div class="imagen-control">
+          <img src="https://placehold.co/600x400" alt="Sistema de Control QR" />
+        </div>
+        <div class="pasos-control">
+          <div class="paso">
+            <span class="numero">1</span>
+            <div class="info-paso">
+              <h3>Registro en plataforma</h3>
+              <p>Crea perfiles para empleados, visitantes o vehículos con toda la información necesaria.</p>
+            </div>
+          </div>
+          <div class="paso">
+            <span class="numero">2</span>
+            <div class="info-paso">
+              <h3>Generación de QR</h3>
+              <p>El sistema genera códigos QR únicos con validez temporal según tus necesidades.</p>
+            </div>
+          </div>
+          <div class="paso">
+            <span class="numero">3</span>
+            <div class="info-paso">
+              <h3>Distribución</h3>
+              <p>Envía los códigos por email o mensaje de texto a los usuarios finales.</p>
+            </div>
+          </div>
+          <div class="paso">
+            <span class="numero">4</span>
+            <div class="info-paso">
+              <h3>Control de acceso</h3>
+              <p>Escanea los códigos en los puntos de acceso para validar la entrada o salida.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN BLOG -->
+  <section id="blog" class="seccion blog">
+    <div class="contenedor">
+      <h2 class="titulo-seccion">Blog</h2>
+      <div class="grid-blog">
+        <article class="entrada-blog">
+          <div class="imagen-blog">
+            <img src="https://placehold.co/400x250" alt="Imagen blog 1" />
+          </div>
+          <div class="contenido-blog">
+            <h3>Ventajas del control de acceso sin contacto</h3>
+            <p class="meta">Publicado el: <span>20 de Junio, 2023</span></p>
+            <p class="extracto">Descubre cómo los sistemas de acceso sin contacto están revolucionando la seguridad empresarial...</p>
+            <a href="#" class="btn-blog">Leer más</a>
+          </div>
+        </article>
+        <article class="entrada-blog">
+          <div class="imagen-blog">
+            <img src="https://placehold.co/400x250" alt="Imagen blog 2" />
+          </div>
+          <div class="contenido-blog">
+            <h3>Implementación de códigos QR en eventos masivos</h3>
+            <p class="meta">Publicado el: <span>15 de Mayo, 2023</span></p>
+            <p class="extracto">Casos de éxito en la implementación de nuestro sistema en conciertos y eventos deportivos...</p>
+            <a href="#" class="btn-blog">Leer más</a>
+          </div>
+        </article>
+        <article class="entrada-blog">
+          <div class="imagen-blog">
+            <img src="https://placehold.co/400x250" alt="Imagen blog 3" />
+          </div>
+          <div class="contenido-blog">
+            <h3>Seguridad de datos en sistemas de control de acceso</h3>
+            <p class="meta">Publicado el: <span>3 de Abril, 2023</span></p>
+            <p class="extracto">Protocolos y medidas de seguridad implementadas en nuestras soluciones para garantizar la privacidad...</p>
+            <a href="#" class="btn-blog">Leer más</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN CONTACTO -->
+  <section id="contacto" class="seccion contacto">
+    <div class="contenedor">
+      <h2 class="titulo-seccion">Contacto</h2>
+      <div class="contenido-contacto">
+        <div class="info-contacto">
+          <h3>¿Listo para mejorar tu sistema de control de acceso?</h3>
+          <p>Contáctanos hoy mismo y te ofreceremos una demostración gratuita de nuestro sistema.</p>
+          <ul class="datos-contacto">
+            <li><i class="fas fa-map-marker-alt"></i> Calle 123 #45-67, Bogotá, Colombia</li>
+            <li><i class="fas fa-phone"></i> +57 300 123 4567</li>
+            <li><i class="fas fa-envelope"></i> info@unityaccess.com</li>
+          </ul>
+          <div class="redes-sociales">
+            <a href="#" class="red-social"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="red-social"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="red-social"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="red-social"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <form class="formulario-contacto">
+          <div class="campo">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" placeholder="Tu nombre" required>
+          </div>
+          <div class="campo">
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" placeholder="Tu email" required>
+          </div>
+          <div class="campo">
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" placeholder="Tu teléfono">
+          </div>
+          <div class="campo">
+            <label for="empresa">Empresa</label>
+            <input type="text" id="empresa" placeholder="Nombre de tu empresa">
+          </div>
+          <div class="campo campo-completo">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" placeholder="¿En qué podemos ayudarte?" required></textarea>
+          </div>
+          <div class="campo campo-completo">
+            <button type="submit" class="btn-enviar">Enviar mensaje</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="contenedor">
+      <div class="contenido-footer">
+        <div class="columna-footer logo-footer">
+          <img src="logo.png" alt="Logo Unity Access" class="logo-img">
+          <p>Soluciones inteligentes de control de acceso para empresas y organizaciones.</p>
+        </div>
+        <div class="columna-footer enlaces">
+          <h3>Enlaces rápidos</h3>
+          <ul>
+            <li><a href="#">Inicio</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#funcionalidades">Funcionalidades</a></li>
+            <li><a href="#control-qr">Control QR</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="columna-footer legal">
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="#">Términos y condiciones</a></li>
+            <li><a href="#">Política de privacidad</a></li>
+            <li><a href="#">Política de cookies</a></li>
+          </ul>
+        </div>
+        <div class="columna-footer newsletter">
+          <h3>Suscríbete a nuestro newsletter</h3>
+          <p>Recibe noticias y actualizaciones sobre nuestros servicios</p>
+          <form class="form-newsletter">
+            <input type="email" placeholder="Tu correo electrónico" required>
+            <button type="submit">Suscribirse</button>
+          </form>
+        </div>
+      </div>
+      <div class="derechos">
+        <p>&copy; 2023 Unity Access. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CHATBOT FLOTANTE -->
+  <div class="chatbot-container">
+    <div class="chatbot-toggle" id="chatbot-toggle">
+      <span class="chatbot-icon">🤖</span>
+    </div>
+    <div class="chatbot-window" id="chatbot-window">
+      <div class="chatbot-header">
+        <h4>Asistente Virtual</h4>
+        <button class="chatbot-close" id="chatbot-close">×</button>
+      </div>
+      <div class="chatbot-messages" id="chatbot-messages">
+        <div class="message bot-message">
+          <span>¡Hola! Soy tu asistente virtual. ¿En qué puedo ayudarte hoy?</span>
+        </div>
+      </div>
+      <div class="chatbot-input">
+        <input type="text" id="chatbot-input" placeholder="Escribe tu mensaje..." maxlength="500">
+        <button id="chatbot-send">Enviar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
